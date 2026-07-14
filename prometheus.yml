@@ -1,0 +1,13 @@
+global:
+  scrape_interval: 60s  # Grab data every 15 seconds
+
+scrape_configs:
+  # 1. The Bare Metal Node Exporter
+  - job_name: 'node-exporter'
+    static_configs:
+      - targets: ['host.docker.internal:9100']
+
+  # 2. The Docker Container Advisor (cAdvisor)
+  - job_name: 'cadvisor'
+    static_configs:
+      - targets: ['cadvisor:8080']
